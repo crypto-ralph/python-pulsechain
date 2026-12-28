@@ -2,6 +2,7 @@
 Addresses subclient for the PulseChain API.
 This client handles the endpoints related to addresses.
 """
+
 from pulsechain.models import BaseResponse
 from pulsechain.req_handler import APIRequestHandler
 from pulsechain.subclients.subpath_client import SubpathClient
@@ -88,9 +89,7 @@ class AddressesClient(SubpathClient):
         :returns: A tuple containing a response object with the transactions and the next page parameters.
         """
         params = kwargs.pop("params", {})
-        items, next_page_params = self._get_address_txns(
-            address, "transactions", params, txn_filter
-        )
+        items, next_page_params = self._get_address_txns(address, "transactions", params, txn_filter)
         return BaseResponse(items=items), next_page_params
 
     @paginated
@@ -141,9 +140,7 @@ class AddressesClient(SubpathClient):
         :returns: A tuple containing a response object with internal transactions and the next page parameters.
         """
         params = kwargs.pop("params", {})
-        items, next_page_params = self._get_address_txns(
-            address, "internal-transactions", params, txn_filter
-        )
+        items, next_page_params = self._get_address_txns(address, "internal-transactions", params, txn_filter)
         return BaseResponse(items=items), next_page_params
 
     def get_logs(self, address: str) -> BaseResponse:
@@ -156,9 +153,7 @@ class AddressesClient(SubpathClient):
         return BaseResponse(items=self.get(f"{address}/logs")["items"])
 
     @paginated
-    def get_blocks_validated(
-        self, address: str, params: dict
-    ) -> tuple[BaseResponse, dict]:
+    def get_blocks_validated(self, address: str, params: dict) -> tuple[BaseResponse, dict]:
         """
         Fetch blocks validated by a specific address.
 
@@ -180,9 +175,7 @@ class AddressesClient(SubpathClient):
         return BaseResponse(items=response["items"])
 
     @paginated
-    def get_tokens(
-        self, address: str, token_type: list[str] | None = None, **kwargs
-    ) -> tuple[BaseResponse, dict]:
+    def get_tokens(self, address: str, token_type: list[str] | None = None, **kwargs) -> tuple[BaseResponse, dict]:
         """
         Fetch token balances for a specific address with optional filtering by token type and pagination.
 
@@ -198,9 +191,7 @@ class AddressesClient(SubpathClient):
         return BaseResponse(items=response["items"]), response["next_page_params"]
 
     @paginated
-    def get_coin_balance_history(
-        self, address: str, params: dict
-    ) -> tuple[BaseResponse, dict]:
+    def get_coin_balance_history(self, address: str, params: dict) -> tuple[BaseResponse, dict]:
         """
         Fetch PLS coin balance history for a specific address with pagination.
 
@@ -247,9 +238,7 @@ class AddressesClient(SubpathClient):
         return BaseResponse(items=response["items"]), response["next_page_params"]
 
     @paginated
-    def get_nft_collections(
-        self, address: str, params: dict
-    ) -> tuple[BaseResponse, dict]:
+    def get_nft_collections(self, address: str, params: dict) -> tuple[BaseResponse, dict]:
         """
         Fetch NFT collections for a specific address.
 

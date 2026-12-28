@@ -6,6 +6,7 @@ The `SmartContractsClient` class provides methods to retrieve information about 
 including contract details, counters, and available read and write methods. It uses the
 `APIRequestHandler` for making HTTP requests.
 """
+
 from pulsechain.models import BaseResponse
 from pulsechain.req_handler import APIRequestHandler
 from pulsechain.subclients.subpath_client import SubpathClient
@@ -33,9 +34,7 @@ class SmartContractsClient(SubpathClient):
         super().__init__(subpath="smart-contracts", request_handler=request_handler)
 
     @paginated
-    def get_smart_contracts(
-        self, query: str, contract_filters: list[str] | None = None
-    ) -> tuple[BaseResponse, dict]:
+    def get_smart_contracts(self, query: str, contract_filters: list[str] | None = None) -> tuple[BaseResponse, dict]:
         """
         Retrieve a list of smart contracts based on a search query.
 
@@ -72,9 +71,7 @@ class SmartContractsClient(SubpathClient):
         response = self.get("counters")
         return BaseResponse(items=[response])
 
-    def _get_methods(
-        self, address: str, method_type: str, from_addr: str | None, is_custom_abi: bool
-    ) -> BaseResponse:
+    def _get_methods(self, address: str, method_type: str, from_addr: str | None, is_custom_abi: bool) -> BaseResponse:
         """
         Retrieve methods of a specific type for a smart contract.
 

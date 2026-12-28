@@ -19,9 +19,7 @@ def validate_block_type(block_type: list[str]) -> str:
     valid_block_types = {"block", "uncle", "reorg"}
     for b_type in block_type:
         if b_type not in valid_block_types:
-            raise PulseChainBadParamException(
-                "block_type must be one of 'block', 'uncle', or 'reorg'"
-            )
+            raise PulseChainBadParamException("block_type must be one of 'block', 'uncle', or 'reorg'")
     return ",".join(block_type)
 
 
@@ -61,9 +59,7 @@ def validate_txn_filter(txn_filter: list[str]) -> str:
     valid_txn_filters = {"pending", "validated"}
     for t_filter in txn_filter:
         if t_filter not in valid_txn_filters:
-            raise PulseChainBadParamException(
-                "txn_filter must be either 'pending' or 'validated'"
-            )
+            raise PulseChainBadParamException("txn_filter must be either 'pending' or 'validated'")
     return " | ".join(txn_filter)
 
 
@@ -109,9 +105,7 @@ def validate_token_type(token_type: list[str]) -> str:
     valid_token_types = {"ERC-20", "ERC-721", "ERC-1155"}
     for t_type in token_type:
         if t_type not in valid_token_types:
-            raise PulseChainBadParamException(
-                "token_type must be one of 'ERC-20', 'ERC-721', or 'ERC-1155'"
-            )
+            raise PulseChainBadParamException("token_type must be one of 'ERC-20', 'ERC-721', or 'ERC-1155'")
     return ",".join(token_type)
 
 
@@ -127,7 +121,5 @@ def validate_contract_filters(contract_filters: list[str]) -> str:
     valid_contract_filters = {"vyper", "solidity", "yul"}
     for contract_filter in contract_filters:
         if contract_filter not in valid_contract_filters:
-            raise PulseChainBadParamException(
-                "contract_filter must be one of 'vyper', 'solidity' or 'yul'"
-            )
+            raise PulseChainBadParamException("contract_filter must be one of 'vyper', 'solidity' or 'yul'")
     return " | ".join(contract_filters)

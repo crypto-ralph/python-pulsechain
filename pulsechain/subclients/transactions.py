@@ -7,6 +7,7 @@ including token transfers, internal transactions, logs, and state changes. It ut
 `APIRequestHandler` for making HTTP requests and includes pagination support for methods that
 return large datasets.
 """
+
 from pulsechain.models import BaseResponse
 from pulsechain.req_handler import APIRequestHandler
 from pulsechain.subclients.subpath_client import SubpathClient
@@ -78,9 +79,7 @@ class TransactionsClient(SubpathClient):
         return BaseResponse(items=[self.get(transaction_hash)])
 
     @paginated
-    def get_token_transfers(
-        self, transaction_hash: str, params: dict
-    ) -> tuple[BaseResponse, dict]:
+    def get_token_transfers(self, transaction_hash: str, params: dict) -> tuple[BaseResponse, dict]:
         """
         Retrieve token transfers for a specific transaction.
 
@@ -93,9 +92,7 @@ class TransactionsClient(SubpathClient):
         return BaseResponse(items=response["items"]), response["next_page_params"]
 
     @paginated
-    def get_internal_transactions(
-        self, transaction_hash: str, params: dict
-    ) -> tuple[BaseResponse, dict]:
+    def get_internal_transactions(self, transaction_hash: str, params: dict) -> tuple[BaseResponse, dict]:
         """
         Retrieve internal transactions for a specific transaction.
 
@@ -108,9 +105,7 @@ class TransactionsClient(SubpathClient):
         return BaseResponse(items=response["items"]), response["next_page_params"]
 
     @paginated
-    def get_logs(
-        self, transaction_hash: str, params: dict
-    ) -> tuple[BaseResponse, dict]:
+    def get_logs(self, transaction_hash: str, params: dict) -> tuple[BaseResponse, dict]:
         """
         Retrieve logs for a specific transaction.
 
@@ -132,9 +127,7 @@ class TransactionsClient(SubpathClient):
         return BaseResponse(items=[self.get(f"{transaction_hash}/raw-trace")])
 
     @paginated
-    def get_state_changes(
-        self, transaction_hash: str, params: dict
-    ) -> tuple[BaseResponse, dict]:
+    def get_state_changes(self, transaction_hash: str, params: dict) -> tuple[BaseResponse, dict]:
         """
         Retrieve state changes for a specific transaction.
 

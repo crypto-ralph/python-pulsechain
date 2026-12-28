@@ -5,7 +5,8 @@ requests to the PulseChain API.
 The `APIRequestHandler` manages sending GET requests, handles timeouts and errors, and checks
 API response status codes to raise appropriate exceptions in case of failure.
 """
-import httpx
+
+import httpx2
 
 from pulsechain.exceptions import (
     PulseChainBadRequestException,
@@ -51,13 +52,13 @@ class APIRequestHandler:
         :raises PulseChainTimeoutException: If the request times out.
         """
         try:
-            response = httpx.get(f"{self.base_url}/{path}", params=params, timeout=self.timeout)
-        except httpx.ReadTimeout as exc:
+            response = httpx2.get(f"{self.base_url}/{path}", params=params, timeout=self.timeout)
+        except httpx2.ReadTimeout as exc:
             raise PulseChainTimeoutException(exc.args[0]) from exc
         return self._check_result(response)
 
     @staticmethod
-    def _check_result(response: httpx.Response) -> dict:
+    def _check_result(response: httpx2.Response) -> dict:
         """
         Check the result of the API response and handle errors.
 

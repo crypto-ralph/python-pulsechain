@@ -107,9 +107,7 @@ class TokensClient(SubpathClient):
         return BaseResponse(items=[response])
 
     @paginated
-    def get_nft_instances(
-        self, address: str, params: dict
-    ) -> tuple[BaseResponse, dict]:
+    def get_nft_instances(self, address: str, params: dict) -> tuple[BaseResponse, dict]:
         """
         Retrieve NFT instances for a specific token.
 

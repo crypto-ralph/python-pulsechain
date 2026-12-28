@@ -7,6 +7,7 @@ that belong to distinct subpath segments, such as 'addresses', 'tokens', or 'blo
 It utilizes the `APIRequestHandler` to manage GET requests and provides a reusable
 structure for interacting with different sections of the API.
 """
+
 from pulsechain.req_handler import APIRequestHandler
 
 

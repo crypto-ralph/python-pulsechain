@@ -6,7 +6,8 @@ error scenarios when interacting with the PulseChain API. These exceptions
 provide more specific context to the types of errors encountered, such as
 server errors, timeouts, or invalid requests.
 """
-import httpx
+
+import httpx2
 
 
 class PulsechainException(Exception):
@@ -52,7 +53,7 @@ class PulseChainUnprocessableEntityException(PulseChainAPIException):
     passed into the exception.
     """
 
-    def __init__(self, response: httpx.Response):
+    def __init__(self, response: httpx2.Response):
         super().__init__(response.json()["message"])
 
 
@@ -64,7 +65,7 @@ class PulseChainBadRequestException(PulseChainAPIException):
     an invalid request. The error message from the API is passed into the exception.
     """
 
-    def __init__(self, response: httpx.Response):
+    def __init__(self, response: httpx2.Response):
         super().__init__(response.json()["message"])
 
 

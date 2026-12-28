@@ -3,6 +3,7 @@ utils.py
 
 Module provides helper functions.
 """
+
 from functools import wraps
 
 from pulsechain.models import PaginatedResponse
@@ -42,8 +43,7 @@ def paginated(func):
     def wrapper(self, *args, **kwargs):
         params = kwargs.pop("next_page_params", {})
         base_response, next_page_params = func(self, *args, params=params)
-        return PaginatedResponse(
-            items=base_response.items, next_page_params=next_page_params
-        )
+
+        return PaginatedResponse(items=base_response.items, next_page_params=next_page_params)
 
     return wrapper

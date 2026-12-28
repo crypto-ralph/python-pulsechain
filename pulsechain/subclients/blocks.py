@@ -6,6 +6,7 @@ The `BlocksClient` class provides methods to retrieve information about blocks, 
 block details, transactions, and withdrawals. It also allows filtering blocks by block type
 and uses the `APIRequestHandler` for making HTTP requests.
 """
+
 from pulsechain.models import BaseResponse
 from pulsechain.req_handler import APIRequestHandler
 from pulsechain.subclients.subpath_client import SubpathClient
@@ -34,9 +35,7 @@ class BlocksClient(SubpathClient):
         super().__init__(subpath="blocks", request_handler=request_handler)
 
     @paginated
-    def get_blocks(
-        self, block_type: list[str] | None = None, params: dict | None = None
-    ) -> tuple[BaseResponse, dict]:
+    def get_blocks(self, block_type: list[str] | None = None, params: dict | None = None) -> tuple[BaseResponse, dict]:
         """
         Get information about blocks.
         :return: BaseResponse containing information about the blocks.
@@ -57,9 +56,7 @@ class BlocksClient(SubpathClient):
         return BaseResponse(items=[response])
 
     @paginated
-    def get_block_txns(
-        self, block: str, params: dict | None = None
-    ) -> tuple[BaseResponse, dict | None]:
+    def get_block_txns(self, block: str, params: dict | None = None) -> tuple[BaseResponse, dict | None]:
         """
         Get transactions in a specific block.
         :param block: the hash or the number of the block
@@ -71,9 +68,7 @@ class BlocksClient(SubpathClient):
         return BaseResponse(items=response["items"]), response["next_page_params"]
 
     @paginated
-    def get_block_withdrawals(
-        self, block: str, params: dict | None = None
-    ) -> tuple[BaseResponse, dict]:
+    def get_block_withdrawals(self, block: str, params: dict | None = None) -> tuple[BaseResponse, dict]:
         """
         Get withdrawals in a specific block.
         :param block: the hash or the number of the block

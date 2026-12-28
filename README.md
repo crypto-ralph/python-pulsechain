@@ -14,7 +14,7 @@ This project is a Python client for interacting with the PulseChain Scanner API.
 Full documentation is available at [Read the Docs](https://python-pulsechain.readthedocs.io/en/latest/).
 
 ## Installation
-To use the PulseChain API client, you need Python 3.10 or higher. You can install the necessary dependencies by running:
+To use the PulseChain API client, you need Python 3.11 or higher. You can install the necessary dependencies by running:
 
 ```sh
 pip install python-pulsechain
@@ -26,6 +26,7 @@ To begin interacting with the PulseChain API, you first need to instantiate the 
 
 ```python
 from pulsechain.client import Client
+
 client = Client()
 ```
 
