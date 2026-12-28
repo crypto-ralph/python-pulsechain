@@ -41,8 +41,8 @@ def paginated(func):
 
     @wraps(func)
     def wrapper(self, *args, **kwargs):
-        params = kwargs.pop("next_page_params", {})
-        base_response, next_page_params = func(self, *args, params=params)
+        params = {**(kwargs.pop("params", None) or {}), **(kwargs.pop("next_page_params", None) or {})}
+        base_response, next_page_params = func(self, *args, params=params, **kwargs)
 
         return PaginatedResponse(items=base_response.items, next_page_params=next_page_params)
 

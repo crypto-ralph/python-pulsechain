@@ -34,7 +34,12 @@ class SmartContractsClient(SubpathClient):
         super().__init__(subpath="smart-contracts", request_handler=request_handler)
 
     @paginated
-    def get_smart_contracts(self, query: str, contract_filters: list[str] | None = None) -> tuple[BaseResponse, dict]:
+    def get_smart_contracts(
+        self,
+        query: str,
+        contract_filters: list[str] | None = None,
+        params: dict | None = None,
+    ) -> tuple[BaseResponse, dict]:
         """
         Retrieve a list of smart contracts based on a search query.
 
@@ -44,7 +49,8 @@ class SmartContractsClient(SubpathClient):
         :return: A tuple containing the response object with smart contract details
                  and pagination information for the next page.
         """
-        params = {"q": query}
+        params = params or {}
+        params["q"] = query
         if contract_filters:
             params["filter"] = validate_contract_filters(contract_filters)
 

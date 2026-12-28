@@ -58,13 +58,13 @@ class TransactionsClient(SubpathClient):
         :return: A tuple containing a `BaseResponse` object with the transaction data and
                  the next page parameters for pagination.
         """
-        if params:
-            if txn_filter:
-                params["filter"] = validate_txn_filter(txn_filter)
-            if txn_type:
-                params["tx_type"] = validate_txn_type(txn_type)
-            if method:
-                params["method"] = validate_method(method)
+        params = params or {}
+        if txn_filter:
+            params["filter"] = validate_txn_filter(txn_filter)
+        if txn_type:
+            params["type"] = validate_txn_type(txn_type)
+        if method:
+            params["method"] = validate_method(method)
 
         response = self.get(params=params)
         return BaseResponse(items=response["items"]), response["next_page_params"]

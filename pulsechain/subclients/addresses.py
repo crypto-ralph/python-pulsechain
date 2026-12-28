@@ -116,7 +116,7 @@ class AddressesClient(SubpathClient):
         """
         params = kwargs.pop("params", {})
         if token_type:
-            params["token_type"] = validate_token_type(token_type)
+            params["type"] = validate_token_type(token_type)
 
         if txn_filter:
             params["filter"] = validate_address_txn_filter(txn_filter)
