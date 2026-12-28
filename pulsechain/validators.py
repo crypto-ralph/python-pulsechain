@@ -52,15 +52,19 @@ def validate_txn_filter(txn_filter: list[str]) -> str:
     """
     Validate the transaction status filter.
 
-    :param txn_filter: A list of transaction filters to validate. Valid options are 'pending' or 'validated'.
-    :returns: A string of pipe-separated transaction filters if valid.
-    :raises PulseChainBadParamException: If any `txn_filter` is not 'pending' or 'validated'.
+    The API cannot combine filters: given both, it returns only one kind of transaction.
+
+    :param txn_filter: A list with one transaction filter, either 'pending' or 'validated'.
+    :returns: The validated transaction filter.
+    :raises PulseChainBadParamException: If `txn_filter` has an invalid value or more than one distinct value.
     """
     valid_txn_filters = {"pending", "validated"}
     for t_filter in txn_filter:
         if t_filter not in valid_txn_filters:
             raise PulseChainBadParamException("txn_filter must be either 'pending' or 'validated'")
-    return " | ".join(txn_filter)
+    if len(set(txn_filter)) != 1:
+        raise PulseChainBadParamException("txn_filter accepts one value: request 'pending' and 'validated' separately")
+    return txn_filter[0]
 
 
 def validate_address_txn_filter(txn_filter: str) -> str:

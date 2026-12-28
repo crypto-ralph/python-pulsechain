@@ -94,7 +94,8 @@ def test_last_page_params_are_accepted(calls: list[tuple[str, dict[str, Any]]]) 
     assert calls == [("blocks", {})]
 
 
-def test_invalid_filter_is_rejected_on_first_page(calls: list[tuple[str, dict[str, Any]]]) -> None:
+@pytest.mark.parametrize("txn_filter", [["bogus"], ["pending", "validated"]])
+def test_unsupported_txn_filter_is_rejected(calls: list[tuple[str, dict[str, Any]]], txn_filter: list[str]) -> None:
     with pytest.raises(PulseChainBadParamException):
-        Client().transactions.get_transactions(txn_filter=["bogus"])
+        Client().transactions.get_transactions(txn_filter=txn_filter)
     assert calls == []

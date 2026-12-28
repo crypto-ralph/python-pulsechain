@@ -1,6 +1,6 @@
 [project]
 name = "python-pulsechain"
-version = "0.4.0"
+version = "0.4.1"
 description = "Python implementation for PulseChain API"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -51,7 +51,7 @@ class TransactionsClient(SubpathClient):
         This method allows for filtering transactions based on filter, transaction type, and method.
         Validates the provided filters and returns a paginated response.
 
-        :param txn_filter: List of transaction filters (e.g., 'pending', 'validated').
+        :param txn_filter: List with one transaction filter, either 'pending' or 'validated'.
         :param txn_type: List of transaction types (e.g., 'token_transfer', 'contract_creation').
         :param method: List of methods (e.g., 'approve', 'transfer').
         :param params: Additional query parameters for the request.
