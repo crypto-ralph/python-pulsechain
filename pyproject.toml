@@ -1,6 +1,6 @@
 [project]
 name = "python-pulsechain"
-version = "0.4.1"
+version = "0.5.0"
 description = "Python implementation for PulseChain API"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -11,7 +11,6 @@ authors = [
 ]
 dependencies = [
     "httpx2>=2.18.3,<3",
-    "pydantic>=2.8.2,<3",
 ]
 
 [project.urls]

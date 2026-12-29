@@ -6,12 +6,12 @@ to structure the API responses. The models are designed to handle both regular
 and paginated responses, making it easier to parse the data from the API.
 """
 
+from dataclasses import dataclass
 from typing import Any
 
-from pydantic import BaseModel
 
-
-class BaseResponse(BaseModel):
+@dataclass
+class BaseResponse:
     """
     Base response model for the PulseChain API.
 
@@ -23,6 +23,7 @@ class BaseResponse(BaseModel):
     items: list[dict[str, Any]]
 
 
+@dataclass
 class PaginatedResponse(BaseResponse):
     """
     Paginated response model for the PulseChain API.
