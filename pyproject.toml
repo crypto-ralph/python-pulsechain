@@ -38,20 +38,82 @@ include = ["/pulsechain"]
 [tool.hatch.build.targets.wheel]
 packages = ["pulsechain"]
 
+[tool.mypy]
+exclude = "(docs)"
+
+# ===== Ruff: managed by crypto-ralph/.github (templates/pyproject-ruff.toml) — edit there, not here. =====
+# Identical in every Python project. target-version comes from [project].requires-python.
+# A project-specific exception goes inline: `# noqa: <CODE>  <reason>`, never into this block.
 [tool.ruff]
 line-length = 120
 
 [tool.ruff.lint]
 select = [
-    "E",   # pycodestyle errors
-    "F",   # pyflakes
-    "I",   # isort (imports)
-    "B",   # flake8-bugbear
-    "UP",  # pyupgrade
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "N",        # pep8-naming
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "A",        # shadowed builtins
+    "C4",       # comprehensions
+    "SIM",      # simplify
+    "PTH",      # pathlib
+    "RUF",      # ruff-specific
+    "ANN",      # type annotations
+    "ASYNC",    # async pitfalls
+    "ARG",      # unused arguments
+    "RET",      # return statements
+    "PL",       # pylint
+    "S",        # security (bandit)
+    "BLE",      # blind except
+    "TRY",      # exception handling
+    "PT",       # pytest style
+    "PIE", "PERF", "FURB",  # small simplifications and performance
+    "LOG", "G", # logging
+    "SLF",      # private member access
+    "ERA",      # commented-out code
+    "FBT",      # boolean positional parameters
+    "DTZ",      # naive datetimes
+    "FAST",     # FastAPI
+    "D",        # docstrings (pep257 checks; content is rST)
 ]
+# Deliberately not selected: TC (moves imports under TYPE_CHECKING, breaks pydantic/FastAPI and
+# runtime Protocol checks), T20 (CLIs and games print), INP (scripts/ and alembic/ are not packages),
+# EM (message style is for review).
 ignore = [
-    "E501", # line length handled by formatter
+    "E501",     # line length is the formatter's job
+    "D100", "D104", "D105", "D107",  # module, package, magic method and __init__ docstrings
+    "D200", "D205", "D400", "D401", "D415",  # house style: rST, summary on line 2, may wrap, noun phrases
+    "ANN401",   # Any is the honest type for JSON payloads and pass-through arguments
+    "RUF002", "RUF003",  # ×, – and similar characters in docstrings and comments are intended
+    "PLR0913", "PLR0917",  # explicit collaborators / constructor injection
+    "PLR2004",  # magic values: mostly noise (colours, sizes, HTTP codes)
+    "FBT003",   # boolean literal in a call: third-party APIs take positional flags
+    "S311",     # random is fine outside cryptography
+    "TRY003",   # a domain error carries its message; no class per message
+    "TRY301",   # raise inside try is fine when the except only cleans up and re-raises
+    "PT011",    # a contract may be the exception family itself (OSError, ValueError); messages vary by platform
+    "PT009", "PT027",  # unittest-style assertions are allowed in unittest.TestCase tests
+    "PT018",    # `assert a and b` reads fine in tests
 ]
 
-[tool.mypy]
-exclude = "(docs)"
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101",     # assert is how pytest checks
+    "S105", "S106", "S107",  # test passwords are not secrets
+    "S108",     # fake /tmp paths
+    "ANN",      # test functions need no annotations
+    "ARG",      # fixtures used for side effects, mocks mirror real signatures
+    "FBT",      # flags of fake classes
+    "D",        # test names are the documentation
+    "SLF001",   # tests may reach into internals
+    "PLC0415",  # imports inside tests
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.format]
+docstring-code-format = true
+# ===== end of managed Ruff block =====
