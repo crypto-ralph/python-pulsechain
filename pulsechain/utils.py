@@ -4,9 +4,11 @@ utils.py
 Module provides helper functions.
 """
 
+from collections.abc import Callable
 from functools import wraps
+from typing import Any
 
-from pulsechain.models import PaginatedResponse
+from pulsechain.models import BaseResponse, PaginatedResponse
 
 
 def add_decimal_sign(string: str, decimal_places: int = 18) -> str:
@@ -23,7 +25,7 @@ def add_decimal_sign(string: str, decimal_places: int = 18) -> str:
     return string[:-decimal_places] + "." + string[-decimal_places:]
 
 
-def paginated(func):
+def paginated(func: Callable[..., tuple[BaseResponse, dict | None]]) -> Callable[..., PaginatedResponse]:
     """
     A decorator that handles pagination for API endpoints.
 
@@ -40,7 +42,7 @@ def paginated(func):
     """
 
     @wraps(func)
-    def wrapper(self, *args, **kwargs):
+    def wrapper(self: Any, *args: Any, **kwargs: Any) -> PaginatedResponse:
         params = {**(kwargs.pop("params", None) or {}), **(kwargs.pop("next_page_params", None) or {})}
         base_response, next_page_params = func(self, *args, params=params, **kwargs)
 

@@ -25,7 +25,7 @@ class SmartContractsClient(SubpathClient):
     :ivar request_handler: The handler for making HTTP requests.
     """
 
-    def __init__(self, request_handler: APIRequestHandler):
+    def __init__(self, request_handler: APIRequestHandler) -> None:
         """
         Initialize the SmartContractsClient with the subpath 'smart-contracts'.
 
@@ -77,7 +77,9 @@ class SmartContractsClient(SubpathClient):
         response = self.get("counters")
         return BaseResponse(items=[response])
 
-    def _get_methods(self, address: str, method_type: str, from_addr: str | None, is_custom_abi: bool) -> BaseResponse:
+    def _get_methods(
+        self, address: str, method_type: str, from_addr: str | None, *, is_custom_abi: bool
+    ) -> BaseResponse:
         """
         Retrieve methods of a specific type for a smart contract.
 
@@ -100,7 +102,7 @@ class SmartContractsClient(SubpathClient):
         self,
         address: str,
         from_addr: str | None = None,
-        is_custom_abi: bool = False,
+        is_custom_abi: bool = False,  # noqa: FBT001, FBT002  public API: callers may pass it positionally
     ) -> BaseResponse:
         """
         Retrieve read methods for a smart contract.
@@ -111,10 +113,13 @@ class SmartContractsClient(SubpathClient):
 
         :return: A response object containing smart contract read methods.
         """
-        return self._get_methods(address, "read", from_addr, is_custom_abi)
+        return self._get_methods(address, "read", from_addr, is_custom_abi=is_custom_abi)
 
     def get_read_methods_proxy(
-        self, address: str, from_addr: str | None = None, is_custom_abi: bool = False
+        self,
+        address: str,
+        from_addr: str | None = None,
+        is_custom_abi: bool = False,  # noqa: FBT001, FBT002  public API: callers may pass it positionally
     ) -> BaseResponse:
         """
         Retrieve read methods for a proxy smart contract.
@@ -125,10 +130,13 @@ class SmartContractsClient(SubpathClient):
 
         :return: A response object containing smart contract read methods for proxies.
         """
-        return self._get_methods(address, "read-proxy", from_addr, is_custom_abi)
+        return self._get_methods(address, "read-proxy", from_addr, is_custom_abi=is_custom_abi)
 
     def get_write_methods(
-        self, address: str, from_addr: str | None = None, is_custom_abi: bool = False
+        self,
+        address: str,
+        from_addr: str | None = None,
+        is_custom_abi: bool = False,  # noqa: FBT001, FBT002  public API: callers may pass it positionally
     ) -> BaseResponse:
         """
         Retrieve write methods for a smart contract.
@@ -139,13 +147,13 @@ class SmartContractsClient(SubpathClient):
 
         :return: A response object containing smart contract write methods.
         """
-        return self._get_methods(address, "write", from_addr, is_custom_abi)
+        return self._get_methods(address, "write", from_addr, is_custom_abi=is_custom_abi)
 
     def get_write_methods_proxy(
         self,
         address: str,
         from_addr: str | None = None,
-        is_custom_abi: bool = False,
+        is_custom_abi: bool = False,  # noqa: FBT001, FBT002  public API: callers may pass it positionally
     ) -> BaseResponse:
         """
         Retrieve write methods for a proxy smart contract.
@@ -156,4 +164,4 @@ class SmartContractsClient(SubpathClient):
 
         :return: A response object containing smart contract write methods for proxies.
         """
-        return self._get_methods(address, "write-proxy", from_addr, is_custom_abi)
+        return self._get_methods(address, "write-proxy", from_addr, is_custom_abi=is_custom_abi)

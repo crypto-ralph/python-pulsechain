@@ -10,7 +10,7 @@ server errors, timeouts, or invalid requests.
 import httpx2
 
 
-class PulsechainException(Exception):
+class PulsechainException(Exception):  # noqa: N818  public name, renaming would break users
     """
     Base exception for the PulseChain client.
 
@@ -53,7 +53,7 @@ class PulseChainUnprocessableEntityException(PulseChainAPIException):
     passed into the exception.
     """
 
-    def __init__(self, response: httpx2.Response):
+    def __init__(self, response: httpx2.Response) -> None:
         super().__init__(response.json()["message"])
 
 
@@ -65,7 +65,7 @@ class PulseChainBadRequestException(PulseChainAPIException):
     an invalid request. The error message from the API is passed into the exception.
     """
 
-    def __init__(self, response: httpx2.Response):
+    def __init__(self, response: httpx2.Response) -> None:
         super().__init__(response.json()["message"])
 
 

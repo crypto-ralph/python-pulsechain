@@ -20,7 +20,7 @@ class StatsClient(SubpathClient):
     to analyze the state of the PulseChain network.
     """
 
-    def __init__(self, request_handler: APIRequestHandler):
+    def __init__(self, request_handler: APIRequestHandler) -> None:
         """
         Initialize the StatsClient with the subpath 'stats'.
         """

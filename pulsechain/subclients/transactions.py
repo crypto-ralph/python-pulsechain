@@ -31,7 +31,7 @@ class TransactionsClient(SubpathClient):
         request_handler (APIRequestHandler): The handler for making HTTP requests.
     """
 
-    def __init__(self, request_handler: APIRequestHandler):
+    def __init__(self, request_handler: APIRequestHandler) -> None:
         """
         Initialize the TransactionsClient with the subpath 'transactions'.
         """

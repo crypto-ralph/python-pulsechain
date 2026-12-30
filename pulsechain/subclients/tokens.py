@@ -23,7 +23,7 @@ class TokensClient(SubpathClient):
     paginated responses for large data sets.
     """
 
-    def __init__(self, request_handler: APIRequestHandler):
+    def __init__(self, request_handler: APIRequestHandler) -> None:
         """
         Initialize the TokensClient with the subpath 'tokens'.
         """

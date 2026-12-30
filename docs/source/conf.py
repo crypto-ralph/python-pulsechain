@@ -5,13 +5,13 @@
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
-import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.abspath("../pulsechain"))
+sys.path.insert(0, str(Path("../pulsechain").resolve()))
 
 project = "python-pulsechain"
-copyright = "2024, CryptoRalph"
+copyright = "2024, CryptoRalph"  # noqa: A001  name required by Sphinx
 author = "CryptoRalph"
 release = "0.2.0"
 

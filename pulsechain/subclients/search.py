@@ -21,7 +21,7 @@ class SearchClient(SubpathClient):
     with the 'search' subpath.
     """
 
-    def __init__(self, request_handler: APIRequestHandler):
+    def __init__(self, request_handler: APIRequestHandler) -> None:
         """
         Initialize the SearchClient with the subpath 'search'.
         """

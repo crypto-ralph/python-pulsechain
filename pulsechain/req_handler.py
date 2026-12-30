@@ -29,7 +29,7 @@ class APIRequestHandler:
         base_url (str): The base URL of the PulseChain API.
     """
 
-    def __init__(self, base_url: str, timeout: float = 60):
+    def __init__(self, base_url: str, timeout: float = 60) -> None:
         """
         Initialize the APIRequestHandler with the provided base URL.
 

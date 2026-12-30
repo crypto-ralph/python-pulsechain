@@ -3,6 +3,8 @@ Addresses subclient for the PulseChain API.
 This client handles the endpoints related to addresses.
 """
 
+from typing import Any
+
 from pulsechain.models import BaseResponse
 from pulsechain.req_handler import APIRequestHandler
 from pulsechain.subclients.subpath_client import SubpathClient
@@ -15,7 +17,7 @@ class AddressesClient(SubpathClient):
     Addresses subclient class for the PulseChain API.
     """
 
-    def __init__(self, request_handler: APIRequestHandler):
+    def __init__(self, request_handler: APIRequestHandler) -> None:
         """
         Initialize the AddressesClient with the subpath 'addresses'.
         """
@@ -78,7 +80,7 @@ class AddressesClient(SubpathClient):
         self,
         address: str,
         txn_filter: str | None = None,
-        **kwargs,
+        **kwargs: Any,
     ) -> tuple[BaseResponse, dict]:
         """
         Fetch transactions for a specific address with optional transaction filtering and pagination.
@@ -99,7 +101,7 @@ class AddressesClient(SubpathClient):
         token_type: list[str] | None = None,
         txn_filter: str | None = None,
         token: str | None = None,
-        **kwargs,
+        **kwargs: Any,
     ) -> tuple[BaseResponse, dict]:
         """
         Fetch token transfers for a specific address with optional filters for token type, transaction type, and token.
@@ -129,7 +131,7 @@ class AddressesClient(SubpathClient):
 
     @paginated
     def get_internal_transactions(
-        self, address: str, txn_filter: str | None = None, **kwargs
+        self, address: str, txn_filter: str | None = None, **kwargs: Any
     ) -> tuple[BaseResponse, dict]:
         """
         Fetch internal transactions for a specific address.
@@ -175,7 +177,7 @@ class AddressesClient(SubpathClient):
         return BaseResponse(items=response["items"])
 
     @paginated
-    def get_tokens(self, address: str, token_type: list[str] | None = None, **kwargs) -> tuple[BaseResponse, dict]:
+    def get_tokens(self, address: str, token_type: list[str] | None = None, **kwargs: Any) -> tuple[BaseResponse, dict]:
         """
         Fetch token balances for a specific address with optional filtering by token type and pagination.
 

@@ -23,7 +23,7 @@ class SubpathClient:
         subpath (str): The specific subpath for this client.
     """
 
-    def __init__(self, request_handler: APIRequestHandler, subpath: str):
+    def __init__(self, request_handler: APIRequestHandler, subpath: str) -> None:
         """
         Initialize the subpath client.
 

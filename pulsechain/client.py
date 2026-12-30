@@ -6,6 +6,8 @@ various subclients of the PulseChain API, such as stats, addresses,
 transactions, tokens, blocks, search, and smart contracts.
 """
 
+from typing import cast
+
 from pulsechain.req_handler import APIRequestHandler
 from pulsechain.subclients.addresses import AddressesClient
 from pulsechain.subclients.blocks import BlocksClient
@@ -37,7 +39,7 @@ class Client:
 
     BASE_URL = "https://api.scan.pulsechain.com/api/v2"
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the client with its subclients and the request handler."""
         self.request_handler = APIRequestHandler(self.BASE_URL)
         self.stats = StatsClient(self.request_handler)
@@ -58,7 +60,7 @@ class Client:
         :param params: Optional query parameters for the request.
         :return: The API response as a dictionary.
         """
-        return self.request_handler.get("withdrawals", params=params)
+        return cast("dict", self.request_handler.get("withdrawals", params=params))  # endpoint returns an object
 
     def get_json_rpc_url(self) -> dict:
         """
@@ -69,4 +71,4 @@ class Client:
 
         :return: The API response containing the JSON-RPC URL.
         """
-        return self.request_handler.get("config/json-rpc-url")
+        return cast("dict", self.request_handler.get("config/json-rpc-url"))  # endpoint returns an object

@@ -26,7 +26,7 @@ class BlocksClient(SubpathClient):
         request_handler (APIRequestHandler): The handler for making HTTP requests.
     """
 
-    def __init__(self, request_handler: APIRequestHandler):
+    def __init__(self, request_handler: APIRequestHandler) -> None:
         """
         Initialize the BlocksClient with the subpath 'blocks'.
 
